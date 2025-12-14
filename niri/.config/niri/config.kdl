@@ -11,7 +11,8 @@ input {
         xkb {
             layout "us"
         }
-
+        repeat-delay 300
+        repeat-rate 45
         numlock
     }
 
@@ -22,6 +23,7 @@ input {
 
     mouse {
         // defaults
+        accel-speed -0.7
     }
 
     trackpoint {
@@ -47,6 +49,7 @@ layout {
     // Approximate “rounded corners + border + active/inactive colors”
     focus-ring {
         // Similar to “active border” accent color.
+        off
         active-color "#33ccff"
         inactive-color "#595959"
         width 2
@@ -55,7 +58,6 @@ layout {
     border {
         // Hypr: border_size = 2, rounded corners, low-opacity shadows.
         // Here: keep border subtle and off by default, because focus-ring is on.
-        off
         width 2
         active-color "#33ccff"
         inactive-color "#595959"
@@ -131,6 +133,7 @@ binds {
     Mod+Shift+S { spawn "hyprshot" "-o" "$HOME/screenshots" "-z" "-m" "region"; }
     Mod+S { spawn-sh "killall hyprsunset; hyprsunset"; }
     Mod+V { spawn "vesktop"; }
+    Mod+Shift+v { toggle-overview; }
     Mod+W { spawn-sh "killall waybar; waybar"; }
     Mod+Shift+W { spawn "waypaper"; }
     Mod+X { spawn "$HOME/.config/niri/power-menu.zsh"; }
