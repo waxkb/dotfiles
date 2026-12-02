@@ -19,5 +19,5 @@ files = [
 ]
 
 [general]
-autostart = ["foot --server", "noctalia", "glide", "activate-linux"]
+autostart = ["foot --server", "noctalia"]
 show_cheatsheet = false
