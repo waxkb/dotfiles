@@ -131,6 +131,8 @@ alias elastic='env -u LD_LIBRARY_PATH -u NIX_LD_LIBRARY_PATH -u NIX_LD \
 
 alias ai="infisical sm run --path OpenRouter --"
 
+alias oc="infisical sm run --path Opencode --"
+
 function ninfer() {
   docker run --rm --gpus all -p 8080:8080 --ulimit memlock=-1 -w / \
     -v "$PWD/models:/models" -v ninfer-cache:/cache \
