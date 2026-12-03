@@ -118,7 +118,7 @@ Install-WingetPackage -Id "sharkdp.bat"                -Command "bat"
 Install-WingetPackage -Id "tree-sitter.tree-sitter-cli" -Command "tree-sitter"
 
 # Small general-purpose compiler fallback, always installed.
-Install-WingetPackage -Id "zig.zig"                    -Command "zig"
+# Install-WingetPackage -Id "zig.zig"                    -Command "zig"
 
 # A patched font so statusline/tabline glyphs render correctly.
 Install-WingetPackage -Id "NerdFonts.JetBrainsMono"    -Command "" `
