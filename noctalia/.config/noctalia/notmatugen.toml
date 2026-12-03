@@ -9,9 +9,13 @@ input_path = "/home/max/.config/matugen/templates/btop.theme"
 output_path = "/home/max/.config/btop/themes/matugen.theme"
 post_hook = "pkill -SIGUSR2 btop"
 
-[theme.templates.user.niri]
-input_path = "/home/max/.config/matugen/templates/niri-colors.kdl"
-output_path = "/home/max/.config/niri/colors.kdl"
+# [theme.templates.user.niri]
+# input_path = "/home/max/.config/matugen/templates/niri-colors.kdl"
+# output_path = "/home/max/.config/niri/colors.kdl"
+
+[theme.templates.user.umbriel]
+input_path = "/home/max/.config/matugen/templates/umbriel-colors.toml"
+output_path = "/home/max/.config/umbriel/colors.toml"
 
 [theme.templates.user.foot]
 input_path = "/home/max/.config/matugen/templates/foot-colors.ini"

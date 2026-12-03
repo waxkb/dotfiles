@@ -32,8 +32,6 @@ add-zsh-hook chpwd foot_cwd_update
 add-zsh-hook precmd foot_cwd_update
 foot_cwd_update
 
-# export SKIM_DEFAULT_COMMAND="fd -H"
-
 eval "$(direnv hook zsh)"
 
 function y() {
@@ -58,28 +56,17 @@ function br {
   fi
 }
 
-rm() {
-  if [[ "$*" == *"-rf"* || "$*" == *"-fr"* ]]; then
-    echo "⚠️  You are about to run: rm $*"
-    read "reply1?Are you absolutely sure? (yes/no) "
-    [[ "$reply1" == "yes" ]] || {
-      echo "Aborted."
-      return 1
-    }
-    read "reply2?Really proceed? This is irreversible. (yes/no) "
-    [[ "$reply2" == "yes" ]] || {
-      echo "Aborted."
-      return 1
-    }
-    read "reply3?Final confirmation — type EXACTLY: I understand: "
-    [[ "$reply3" == "I understand" ]] || {
-      echo "Aborted."
-      return 1
-    }
-    command rm "$@"
-  else
-    command rm "$@"
-  fi
+gw() {
+  local dir="$PWD"
+  while [[ "$dir" != "/" ]]; do
+    if [[ -x "$dir/gradlew" ]]; then
+      JAVA_HOME=~/wpilib/2026/jdk "$dir/gradlew" -p "$dir" "$@"
+      return
+    fi
+    dir="$(dirname "$dir")"
+  done
+  echo "gradlew not found in any parent directory" >&2
+  return 1
 }
 
 path+=("$HOME/.local/bin")
@@ -90,29 +77,22 @@ mkcd() {
   mkdir -p "$1" && cd "$1"
 }
 
-(
-  if ! pgrep -u "$USER" ssh-agent >/dev/null; then
-    eval "$(ssh-agent -s)" >/dev/null 2>&1
-  fi
-
-  if ! ssh-add -l | grep -q "github"; then
-    KEY_FILE=$(mktemp)
-    trap 'rm -f "$KEY_FILE"' EXIT
-    infisical secrets get --path=/ssh-keys Main --plain 2>/dev/null | sed 's/\\n/\n/g' >"$KEY_FILE"
-    chmod 600 "$KEY_FILE"
-    ssh-add "$KEY_FILE" >/dev/null 2>&1
-  fi
-) >/dev/null 2>&1 &|
+# gcr provides an agent in graphical sessions; fall back to one on a fixed
+# socket so TTY/SSH logins work too and the agent survives the shell.
+if [[ -z "$SSH_AUTH_SOCK" && -n "$XDG_RUNTIME_DIR" ]]; then
+  export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.sock"
+  ssh-add -l >/dev/null 2>&1
+  (($? <= 1)) || {
+    rm -f "$SSH_AUTH_SOCK"
+    ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+  } # rc 0/1 = agent alive, 2 = dead socket
+fi
 
 eval "$(starship init zsh)"
 
 alias syncdots="gita ll && gita super add . && gita super commit -m "e" && gita push && gita ll"
 alias ff="microfetch"
 alias cf="clear; microfetch"
-# w3m 0.5.6 sends HTTP/1.0 + Accept-Encoding: gzip but can't de-chunk
-# GitHub's `Transfer-Encoding: chunked` + `Content-Encoding: gzip` reply
-# (fails with `gzip: stdin: not in gzip format`). Force identity encoding.
-alias w3m="w3m -o accept_encoding='identity'"
 
 export PYTHONPATH=""
 export STABLE_GL=1
@@ -125,9 +105,9 @@ export MOZ_ENABLE_WAYLAND=1
 export MOZ_WEBRENDER_COMPOSITOR=auto
 export __GLX_VENDOR_LIBRARY_NAME=nvidia
 
-# Ignoring specific Infisical CLI commands
-DEFAULT_HISTIGNORE=
-export HISTIGNORE="*infisical secrets set*:*infisical secrets get*:"
+# Keep infisical secret commands out of history (zsh uses HISTORY_IGNORE;
+# bash's HISTIGNORE does nothing here)
+export HISTORY_IGNORE='*infisical secrets set*:*infisical secrets get*'
 
 HISTSIZE=20000
 SAVEHIST=20000
@@ -148,3 +128,12 @@ alias elastic='env -u LD_LIBRARY_PATH -u NIX_LD_LIBRARY_PATH -u NIX_LD \
   -u GBM_BACKENDS_PATH -u LIBGL_DRIVERS_PATH -u LIBVA_DRIVERS_PATH \
   LIBGL_ALWAYS_SOFTWARE=1 GDK_BACKEND=x11 \
   /home/max/wpilib/2026/elastic/elastic_dashboard'
+
+alias ai="infisical sm run --path OpenRouter --"
+
+function ninfer() {
+  docker run --rm --gpus all -p 8080:8080 --ulimit memlock=-1 -w / \
+    -v "$PWD/models:/models" -v ninfer-cache:/cache \
+    ghcr.io/iamwavecut/ninfer-all:cuda13.4 serve --config models/inkling/inkling2-mini-host.ini \
+    --host 0.0.0.0
+}
