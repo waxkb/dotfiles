@@ -1,8 +1,8 @@
 {
   "lastChangelogVersion": "1.6.1",
   "theme": "dark",
-  "defaultProvider": "ninfer",
-  "defaultModel": "inkling-2-mini",
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "high",
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
