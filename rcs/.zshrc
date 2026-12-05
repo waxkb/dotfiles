@@ -145,13 +145,6 @@ function inkfer() {
   ninfer --config models/inkling/inkling2-mini-host.ini --host 0.0.0.0
 }
 
-# function qwenfer() {
-#   docker run --rm --gpus all -p 8080:8080 --ulimit memlock=-1 -w / \
-#     -v "$PWD/models:/models" -v ninfer-cache:/cache \
-#     ghcr.io/iamwavecut/ninfer-all:cuda13.4 serve --config models/qwen/config.ini \
-#     --host 0.0.0.0
-# }
-
 function qwenfer() {
   ninfer --config models/qwen/config.ini --host 0.0.0.0
 }
