@@ -133,6 +133,8 @@ alias ai="infisical sm run --path OpenRouter --"
 
 alias oc="infisical sm run --path Opencode --"
 
+alias hf="infisical sm run --path HF --"
+
 function ninfer() {
   docker run --rm --gpus all -p 8080:8080 --ulimit memlock=-1 -w / \
     -v "$PWD/models:/models" -v ninfer-cache:/cache \
