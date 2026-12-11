@@ -13,8 +13,10 @@ return {
       -- waits long enough for a cold Gradle daemon (see format_after_save).
       java = { "spotless_gradle", "astyle", stop_after_first = true, timeout_ms = 30000 },
       lua = { "stylua" },
-      -- nixfmt only exists where Nix exists (never on Windows)
-      nix = vim.fn.has("win32") == 0 and { "nixfmt" } or {},
+      -- keep-sorted sorts only the lines between # keep-sorted markers;
+      -- nixfmt normalizes the whole file afterwards.
+      -- Both are installed by the nixos host config (never on Windows).
+      nix = vim.fn.has("win32") == 0 and { "keep-sorted", "nixfmt" } or {},
       python = { "ruff_format" },
       rust = { "rustfmt" },
       zsh = { "shfmt" },
