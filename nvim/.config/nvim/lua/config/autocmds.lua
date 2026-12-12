@@ -118,28 +118,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   pattern = "*",
 })
 
-vim.api.nvim_create_autocmd("BufWritePost", {
-  pattern = { "*.md", "*.txt", "*.tex" },
-  callback = function()
-    -- Get the absolute path and the filename
-    local filepath = vim.fn.expand("%:p")
-    local filename = vim.fn.expand("%:t")
-
-    -- Run git directly (no shell) so this works on Windows too,
-    -- where there is no `sh`. Failures are silent by design.
-    vim.system({ "git", "add", filepath }, {}, function(add_res)
-      if add_res.code ~= 0 then
-        return
-      end
-      vim.system(
-        { "git", "commit", "-m", "Autosave: " .. filename, "--quiet" },
-        {},
-        function(_) end
-      )
-    end)
-  end,
-})
-
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     pcall(vim.treesitter.start)
