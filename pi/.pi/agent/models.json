@@ -7,25 +7,6 @@
       "apiKey": "not-needed",
       "models": [
         {
-          "id": "inkling-2-mini",
-          "name": "Inkling 2 Mini",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "contextWindow": 131072,
-          "maxTokens": 131072,
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": "minimal",
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          }
-        },
-        {
           "id": "qwen4-35b-a3b",
           "name": "Qwen4 35B A3B",
           "reasoning": true,
@@ -56,14 +37,14 @@
       "apiKey": "not-needed",
       "models": [
         {
-          "id": "inkling-2-mini",
-          "name": "Inkling 2 Mini",
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
           "reasoning": true,
           "input": [
             "text"
           ],
-          "contextWindow": 131072,
-          "maxTokens": 131072,
+          "contextWindow": 524288,
+          "maxTokens": 524288,
           "thinkingLevelMap": {
             "off": "none",
             "minimal": "minimal",
