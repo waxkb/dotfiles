@@ -32,8 +32,8 @@
           "input": [
             "text"
           ],
-          "contextWindow": 131072,
-          "maxTokens": 131072,
+          "contextWindow": 524288,
+          "maxTokens": 524288,
           "thinkingLevelMap": {
             "off": "none",
             "minimal": "minimal",
