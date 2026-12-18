@@ -1,9 +1,16 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dark",
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "high",
   "enabledModels": [],
-  "hideThinkingBlock": false
+  "hideThinkingBlock": false,
+  "packages": [
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:pi-context-view"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0"
+  }
 }

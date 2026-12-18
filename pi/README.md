@@ -1,73 +1,56 @@
 # Pi config — what's managed where
 
 `~/.pi/agent` is symlinked here, so this directory is shared by every
-machine. Some extensions are managed declaratively on NixOS and compiled
-into the binary; the rest load at runtime from here.
+machine. All plugins are installed **imperatively** and loaded at
+**runtime** from this directory — none of them are compiled into the
+pi-bolt binary by Nix anymore.
 
-## Declaratively managed on NixOS (odin)
+## Plugins (runtime, imperative)
 
-`~/nixos` compiles these plugins into pi-bolt
-(`modules/optional/pi-bolt.nix` → `pkgs/pi-bolt-plugins/default.nix`).
-On odin they are **built-ins** — `pi-bolt doctor` lists them under
-"compiled in", and no copy in `~/.pi/agent` is needed:
-
-| Plugin | Source | Version pinned where |
+| Plugin | How it is installed | Where it lives |
 | --- | --- | --- |
-| `rtk` | `hooks/pi/rtk.ts` copied from the nixpkgs `rtk` source | tracks nixpkgs (never drifts from the binary) |
-| `pi-context-usage` | npm tarball | `~/nixos/pkgs/pi-bolt-plugins/pins.json` |
-| `rpiv-ask-user-question` | npm tarball, bundles `@juicesharp/rpiv-config` as its own `node_modules` | `~/nixos/pkgs/pi-bolt-plugins/pins.json` |
+| `rtk` | `rtk init --agent pi --global` (copies `hooks/pi/rtk.ts` from the rtk source tree) | `extensions/rtk.ts` (tracked here) |
+| `@juicesharp/rpiv-ask-user-question` | `pi install npm:@juicesharp/rpiv-ask-user-question` | declared in `settings.json` `packages`, installed into `npm/` |
+| `pi-context-view` | `pi install npm:pi-context-view` | declared in `settings.json` `packages`, installed into `npm/` |
 
-The compiled `rtk` plugin puts the `rtk` binary on PATH itself
-(`runtimeInputs`), so nothing else needs installing.
+`npm/` is gitignored, but the `packages` list in `settings.json` is
+tracked: on a fresh machine Pi re-installs the declared packages on the
+next start (or `/reload`). On a Pi-Bolt executable without npm available,
+Pi installs them with the bun package manager built into the executable —
+no Node.js needed either way.
 
-Updating a pin:
+## rtk
+
+The extension shells out to the `rtk` binary, so the binary still has to be
+on `PATH`:
 
 ```sh
-cd ~/nixos/pkgs/pi-bolt-plugins
-./update.sh                      # latest for every pin
-./update.sh pi-context-usage     # one package
-./update.sh pi-context-usage@2.2.0   # a specific version
-nix build .#pi-bolt              # check it, then nh os switch
+nix shell nixpkgs#rtk        # NixOS
+brew install rtk             # macOS / Linux
+winget install rtk-ai.rtk    # Windows
+curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
 ```
 
-## hoenir
+Then install the extension (this writes `~/.pi/agent/extensions/rtk.ts`,
+which is tracked in this repo):
 
-Plain pi (`~/nixos/modules/optional/pi.nix`, with `nodejs_26`) — it loads
-the runtime extensions from this directory like a non-NixOS machine below.
+```sh
+rtk init --agent pi --global
+```
 
-## Non-NixOS machines (or plain pi sessions)
+## Updating
 
-1. **rtk** — install the binary first (it shells out to `rtk rewrite`):
+```sh
+pi install npm:pi-context-view@latest          # re-install / bump a package
+# or edit the version in ~/.pi/agent/npm/package.json
+```
 
-   ```sh
-   brew install rtk                                        # macOS / Linux
-   winget install rtk-ai.rtk                               # Windows
-   curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
-   ```
+`extensions/rtk.ts` is refreshed by re-running `rtk init --agent pi --global`
+after upgrading the `rtk` binary.
 
-   Then copy the extension out of the source tree:
+## Note on the pi-bolt binary
 
-   ```sh
-   rtk init --agent pi --global    # installs ~/.pi/agent/extensions/rtk.ts
-   ```
-
-2. **pi-context-usage** and **rpiv-ask-user-question** — declare them as
-   packages; Pi installs them on the next start (or `/reload`):
-
-   ```sh
-   pi install npm:pi-context-usage
-   pi install npm:@juicesharp/rpiv-ask-user-question
-   ```
-
-   This writes the declarations into `~/.pi/agent/settings.json` and
-   installs into `~/.pi/agent/npm`. On a Pi-Bolt executable without npm
-   available, Pi installs them with the bun package manager built into the
-   executable — no Node.js needed either way.
-
-## Caveat
-
-The `rtk` extension installed by `rtk init` above lives here, so on odin —
-after switching to the compiled-in payload — both the built-in plugin and
-this runtime copy exist. Check `pi-bolt doctor`: if odin loads rtk twice,
-drop the runtime copy on that machine (or keep it only for hoenir and
-non-NixOS hosts).
+On odin the `pi-bolt` executable itself is still built by `~/nixos`
+(`modules/optional/pi-bolt.nix`), but it only ships the binary/runtime now —
+plugins come from this directory at runtime. Version pinning for the binary
+is covered in `TODO.md`.
