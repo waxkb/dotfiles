@@ -1,6 +1,0 @@
-[colors]
-shadow = "#00000077"
-
-[colors.border]
-focused = "#c1a58a"
-unfocused = "#231f1a"

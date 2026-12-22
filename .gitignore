@@ -20,6 +20,13 @@
 **/0.0.*/
 **/Crashpad/
 
+# Matugen generated color files
+btop/.config/btop/themes/matugen.theme
+foot/.config/foot/foot-colors.ini
+niri/.config/niri/colors.kdl
+nvim/.config/nvim/colors/base46-matugen.lua
+umbriel/.config/umbriel/colors.toml
+
 # OS junk
 .DS_Store
 Thumbs.db
