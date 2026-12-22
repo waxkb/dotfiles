@@ -11,6 +11,23 @@
     "npm:pi-context-view",
     "npm:pi-subagents"
   ],
+  "subagents": {
+    "defaultModel": "opencode-go/deepseek-v4.1-flash",
+    "agentOverrides": {
+      "worker": {
+        "model": "opencode-go/subq-savant-1.4-free",
+        "thinking": "high"
+      },
+      "scout": {
+        "model": "opencode-go/subq-savant-1.4-free",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "thinking": "high"
+      }
+    }
+  },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"

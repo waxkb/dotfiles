@@ -6,6 +6,6 @@
 - Independent parts: one subagent each, launched in parallel.
 - A quick lookup in one file or a one-line edit: do it yourself.
 - Don't redo a subagent's work to check it; read only the lines its report cites.
-- You keep the decisions and write the final answer.
+- You keep the decisions and write the final answer. `worker` and `scout` run on weaker models (the reviewer stays on your model): do the hard thinking, design, and important decisions yourself; delegate only well-scoped work with explicit instructions.
 ## Review
 If you deem a change large/important enough to necessitate a review, run a reviewer subagent(s).
