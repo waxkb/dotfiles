@@ -9,8 +9,7 @@
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-context-view",
-    "npm:pi-subagents",
-    "npm:pi-web-access"
+    "npm:pi-subagents"
   ],
   "subagents": {
     "defaultModel": "opencode-go/deepseek-v4.1-flash",
