@@ -25,6 +25,10 @@
       "reviewer": {
         "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "high"
+      },
+      "oracle": {
+        "model": "openrouter/~anthropic/claude-sonnet-latest",
+        "thinking": "high"
       }
     }
   },
