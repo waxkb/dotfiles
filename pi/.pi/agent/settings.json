@@ -29,6 +29,16 @@
       "oracle": {
         "model": "openrouter/~anthropic/claude-sonnet-latest",
         "thinking": "high"
+      },
+      "einstein": {
+        "model": "openrouter/~anthropic/claude-sonnet-latest",
+        "fast": false,
+        "toolBudget": { "soft": 20, "hard": 40, "block": "*" }
+      }
+    },
+    "agentOverridesByProvider": {
+      "openrouter": {
+        "scout": { "model": "opencode-go/deepseek-v4.1-flash" }
       }
     }
   },
