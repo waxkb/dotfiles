@@ -129,7 +129,9 @@ alias elastic='env -u LD_LIBRARY_PATH -u NIX_LD_LIBRARY_PATH -u NIX_LD \
   LIBGL_ALWAYS_SOFTWARE=1 GDK_BACKEND=x11 \
   /home/max/wpilib/2026/elastic/elastic_dashboard'
 
-alias ai="infisical sm run --path OpenRouter --"
+alias ai="infisical sm run --path OpenRouter --path Opencode --"
+
+alias or="infisical sm run --path OpenRouter --"
 
 alias oc="infisical sm run --path Opencode --"
 
