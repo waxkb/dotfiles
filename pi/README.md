@@ -12,7 +12,6 @@ binary by Nix.
 | `@juicesharp/rpiv-ask-user-question` | `pi install npm:@juicesharp/rpiv-ask-user-question` | declared in `settings.json` `packages`, installed into `npm/` |
 | `pi-context-view` | `pi install npm:pi-context-view` | declared in `settings.json` `packages`, installed into `npm/` |
 | `pi-subagents` | `pi install npm:pi-subagents` | declared in `settings.json` `packages`, installed into `npm/` |
-| `worktree-workers` | custom, tracked here | `extensions/worktree-workers.ts` |
 | `pixtuoid` | managed by pixtuoid (Sources panel connect/disconnect) | `extensions/pixtuoid.ts` (gitignored) |
 
 `npm/` is gitignored (including its generated `package.json` and `bun.lock`),
@@ -20,15 +19,6 @@ but the `packages` list in `settings.json` is tracked: on a fresh machine Pi
 re-installs the declared packages on the next start (or `/reload`). On a
 Pi-Bolt executable without npm available, Pi installs them with the bun
 package manager built into the executable — no Node.js needed either way.
-
-### worktree-workers
-
-Defaults `worker` launches to isolated git worktrees. It hooks `tool_call` for
-`subagent` and `subagent_workflow` and sets `worktree: true` whenever a
-`worker` is involved (including `tasks[]` in parallel launches), unless the
-caller passed an explicit `worktree`. Reviewers and scouts stay in the shared
-checkout. pi-subagents requires a clean tree for worktree launches — commit or
-stash first.
 
 ### pixtuoid
 
@@ -96,9 +86,9 @@ The rest of the subagent roles are builtins from `pi-subagents`.
 ### `AGENTS.md` (global instructions)
 
 - Delegation: decide delegation before reading code; broad searches → `scout`;
-  changes touching >3 files → `worker` (worktree default, land via patch path
-  or kept branch, `worktree: false` only when the shared checkout is required);
-  independent parts in parallel; don't redo subagent work.
+  changes touching >3 files → `worker` (runs in the shared checkout unless an
+  explicit `worktree: true` is passed); independent parts in parallel; don't
+  redo subagent work.
 - Escalation: `oracle` for cheap second opinions; `einstein` only as a last
   resort with a written dossier (symptom, evidence, what was tried, constraints,
   acceptance criteria), fresh context, read-only, resume via `subagent_resume`
@@ -119,7 +109,7 @@ The rest of the subagent roles are builtins from `pi-subagents`.
 ### Tracked vs local state
 
 Tracked in this repo: `.gitignore`, `AGENTS.md`, `TODO.md`, `settings.json`,
-`models.json`, `agents/*.md`, `extensions/worktree-workers.ts`,
+`models.json`, `agents/*.md`,
 `pi-subagents/last-seen-version.json` (version-notice bookkeeping), and this
 README.
 
