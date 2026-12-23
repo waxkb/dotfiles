@@ -1,0 +1,12 @@
+{
+  "tools": {
+    "webSearch": { "enabled": true },
+    "sourceCheck": { "enabled": false },
+    "fetchContent": { "enabled": true },
+    "getSearchContent": { "enabled": true }
+  },
+  "toolActivation": "eager",
+  "provider": "exa",
+  "pdf": { "enabled": false },
+  "image": { "enabled": false }
+}

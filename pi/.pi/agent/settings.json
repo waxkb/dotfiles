@@ -9,7 +9,8 @@
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-context-view",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:pi-web-access"
   ],
   "subagents": {
     "defaultModel": "opencode-go/deepseek-v4.1-flash",
@@ -33,17 +34,24 @@
       "einstein": {
         "model": "openrouter/~anthropic/claude-sonnet-latest",
         "fast": false,
-        "toolBudget": { "soft": 20, "hard": 40, "block": "*" }
+        "toolBudget": {
+          "soft": 20,
+          "hard": 40,
+          "block": "*"
+        }
       }
     },
     "agentOverridesByProvider": {
       "openrouter": {
-        "scout": { "model": "opencode-go/deepseek-v4.1-flash" }
+        "scout": {
+          "model": "opencode-go/deepseek-v4.1-flash"
+        }
       }
     }
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0"
   }
 }
