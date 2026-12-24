@@ -5,13 +5,13 @@
 # and other FHS libs NixOS doesn't provide out of the box, so instead this
 # script replicates what the installer does for the tools payload:
 #   1. extracts the inner -artifacts.tar.gz from the WPILib_Linux tarball
-#      into ~/wpilib/<YEAR>/
+#      into ~/robotics/wpilib/<YEAR>/
 #   2. runs ToolsUpdater.jar with the bundled JDK (runs natively, no FHS)
-#      to unpack Glass/SysId/DataLogTool/etc. into ~/wpilib/<YEAR>/tools/
+#      to unpack Glass/SysId/DataLogTool/etc. into ~/robotics/wpilib/<YEAR>/tools/
 #
 # The FHS environment for *running* the GUI tools lives in RainMaker26's
 # flake.nix (packages.wpilib-fhs), not here -- this script only lays down
-# the ~/wpilib/<YEAR> tree that the FHS env expects.
+# the ~/robotics/wpilib/<YEAR> tree that the FHS env expects.
 #
 # Usage:
 #   wpilib-setup.sh [path-to-tarball]
@@ -43,7 +43,7 @@ if [[ -z "$INNER" || -z "$VERSION_FILE" ]]; then
 fi
 VERSION="$(tar xOzf "$TARBALL" "$VERSION_FILE" | tr -d '[:space:]')"
 YEAR="${VERSION%%.*}"
-DEST="$HOME/wpilib/$YEAR"
+DEST="$HOME/robotics/wpilib/$YEAR"
 
 echo "WPILib version: $VERSION -> install dir: $DEST"
 mkdir -p "$DEST"
@@ -85,9 +85,9 @@ cat <<EOF
 
 WPILib $VERSION tools installed to $DEST.
 
-Next (from ~/RainMaker26, whose flake.nix provides the FHS env):
-  nix run .#wpilib-fhs -- -c '~/wpilib/$YEAR/tools/glass &'
-  nix run .#wpilib-fhs -- -c '~/wpilib/$YEAR/elastic/elastic_dashboard &'
-  nix run .#wpilib-fhs -- -c '~/wpilib/$YEAR/advantagescope/advantagescope-wpilib &'
+Next (from ~/robotics/RainMaker26, whose flake.nix provides the FHS env):
+  nix run .#wpilib-fhs -- -c '~/robotics/wpilib/$YEAR/tools/glass &'
+  nix run .#wpilib-fhs -- -c '~/robotics/wpilib/$YEAR/elastic/elastic_dashboard &'
+  nix run .#wpilib-fhs -- -c '~/robotics/wpilib/$YEAR/advantagescope/advantagescope-wpilib &'
   nix run .#wpilib-fhs   # FHS bash; run tools directly
 EOF

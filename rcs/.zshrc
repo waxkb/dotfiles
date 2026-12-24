@@ -62,7 +62,7 @@ gw() {
   local dir="$PWD"
   while [[ "$dir" != "/" ]]; do
     if [[ -x "$dir/gradlew" ]]; then
-      JAVA_HOME=~/wpilib/2026/jdk "$dir/gradlew" -p "$dir" "$@"
+      JAVA_HOME=~/robotics/wpilib/2026/jdk "$dir/gradlew" -p "$dir" "$@"
       return
     fi
     dir="$(dirname "$dir")"
@@ -121,7 +121,7 @@ export SOBER_USE_NEW_TEXT_RENDERER=1
 
 alias mosim='$HOME/mosim/MoSimulator.x86_64'
 
-alias advantageScope='$HOME/wpilib/2026/advantagescope/advantagescope-wpilib'
+alias advantageScope='$HOME/robotics/wpilib/2026/advantagescope/advantagescope-wpilib'
 
 alias frc='distrobox enter frc'
 
@@ -129,7 +129,7 @@ alias elastic='env -u LD_LIBRARY_PATH -u NIX_LD_LIBRARY_PATH -u NIX_LD \
   -u __EGL_VENDOR_LIBRARY_DIRS -u __EGL_VENDOR_LIBRARY_FILENAMES \
   -u GBM_BACKENDS_PATH -u LIBGL_DRIVERS_PATH -u LIBVA_DRIVERS_PATH \
   LIBGL_ALWAYS_SOFTWARE=1 GDK_BACKEND=x11 \
-  /home/max/wpilib/2026/elastic/elastic_dashboard'
+  /home/max/robotics/wpilib/2026/elastic/elastic_dashboard'
 
 alias ai="infisical sm run --path OpenRouter --path Opencode --"
 
