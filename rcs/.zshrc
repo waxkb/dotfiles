@@ -11,12 +11,6 @@ if [ -f /run/.containerenv ]; then
   fi
 fi
 
-export FZF_DEFAULT_OPTS="--no-scrollbar"
-# export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
-export FZF_CTRL_T_OPTS="$FZF_DEFAULT_OPTS --preview 'bat --color=always --style=numbers --line-range=:500 {}' --preview-border none --height 40%"
-export FZF_CTRL_R_OPTS=""
-source <(fzf --zsh)
-
 autoload -Uz add-zsh-hook
 
 foot_cwd_update() {
@@ -33,8 +27,6 @@ add-zsh-hook precmd foot_cwd_update
 foot_cwd_update
 
 eval "$(direnv hook zsh)"
-
-if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
 function y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -75,10 +67,6 @@ path+=("$HOME/.local/bin")
 path+=("/usr/bin")
 path+=("$HOME/.npm-packages/bin")
 
-mkcd() {
-  mkdir -p "$1" && cd "$1"
-}
-
 # gcr provides an agent in graphical sessions; fall back to one on a fixed
 # socket so TTY/SSH logins work too and the agent survives the shell.
 if [[ -z "$SSH_AUTH_SOCK" && -n "$XDG_RUNTIME_DIR" ]]; then
@@ -92,16 +80,12 @@ fi
 
 eval "$(starship init zsh)"
 
-alias syncdots="gita ll && gita super add . && gita super commit -m "e" && gita push && gita ll"
 alias ff="microfetch"
 alias cf="clear; microfetch"
 
 export PYTHONPATH=""
 export STABLE_GL=1
 export FORCE_X11=1
-
-export UV_PYTHON_PREFERENCE=only-managed
-export UV_PYTHON=3.14
 
 export MOZ_ENABLE_WAYLAND=1
 export MOZ_WEBRENDER_COMPOSITOR=auto
@@ -114,12 +98,6 @@ export HISTORY_IGNORE='*infisical secrets set*:*infisical secrets get*'
 HISTSIZE=20000
 SAVEHIST=20000
 HISTFILE=~/.zsh_history
-
-export _JAVA_AWT_WM_NONREPARENTING=1
-
-export SOBER_USE_NEW_TEXT_RENDERER=1
-
-alias mosim='$HOME/mosim/MoSimulator.x86_64'
 
 alias advantageScope='$HOME/robotics/wpilib/2026/advantagescope/advantagescope-wpilib'
 
@@ -145,10 +123,8 @@ function ninfer() {
     ghcr.io/iamwavecut/ninfer-all:cuda13.4 serve "$@"
 }
 
-function inkfer() {
-  ninfer --config models/inkling/inkling2-mini-host.ini --host 0.0.0.0
-}
-
 function qwenfer() {
   ninfer --config models/qwen/config.ini --host 0.0.0.0
 }
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
