@@ -1,0 +1,34 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Oh My Zsh's default "robbyrussell" theme:
+#   ➜  dir git:(branch) ✗
+format = "$character$directory$git_branch$git_status"
+
+add_newline = false
+
+[character]
+success_symbol = '[➜](bold green)'
+error_symbol = '[➜](bold red)'
+vimcmd_symbol = '[➜](bold green)'
+format = '$symbol  '
+
+[directory]
+style = 'cyan'
+truncation_length = 1
+truncate_to_repo = false
+read_only = ''
+
+[git_branch]
+format = '[git:\(](bold blue)[$branch](red)[\)](blue) '
+
+[git_status]
+# The zero-width spaces make the conditional render a single visible ✗ when
+# any working-tree change exists, and nothing when the repo is clean.
+format = '($conflicted$untracked$modified$staged$renamed$deleted$typechanged[✘](yellow) )'
+conflicted = "\u200b"
+untracked = "\u200b"
+modified = "\u200b"
+staged = "\u200b"
+renamed = "\u200b"
+deleted = "\u200b"
+typechanged = "\u200b"
