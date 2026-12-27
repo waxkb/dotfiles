@@ -15,23 +15,23 @@
     "defaultModel": "opencode-go/deepseek-v4.1-flash",
     "agentOverrides": {
       "worker": {
-        "model": "opencode-go/subq-savant-1.4-free",
+        "model": "opencode-go/hy-4.1-flash",
         "thinking": "high"
       },
       "scout": {
-        "model": "opencode-go/subq-savant-1.4-free",
+        "model": "opencode-go/hy-4.1-flash",
         "thinking": "high"
       },
       "reviewer": {
-        "model": "opencode-go/deepseek-v4.1-flash",
+        "model": "opencode-go/muse-ember-1.1",
         "thinking": "high"
       },
       "oracle": {
-        "model": "openrouter/~anthropic/claude-sonnet-latest",
+        "model": "opencode-go/kimi-k3.2-flash",
         "thinking": "high"
       },
       "einstein": {
-        "model": "openrouter/~anthropic/claude-sonnet-latest",
+        "model": "opencode-go/kimi-k3.2-flash",
         "fast": false,
         "toolBudget": {
           "soft": 20,
