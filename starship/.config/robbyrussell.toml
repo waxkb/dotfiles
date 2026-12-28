@@ -2,7 +2,7 @@
 
 # Oh My Zsh's default "robbyrussell" theme:
 #   ➜  dir git:(branch) ✗
-format = "$character$directory$git_branch$git_status"
+format = "$character$username$hostname$directory$git_branch$git_status"
 
 add_newline = false
 
@@ -11,6 +11,12 @@ success_symbol = '[➜](bold green)'
 error_symbol = '[➜](bold red)'
 vimcmd_symbol = '[➜](bold green)'
 format = '$symbol  '
+
+[username]
+format = "[$user]($style)@"
+
+[hostname]
+format = "[$hostname]($style) "
 
 [directory]
 style = 'cyan'

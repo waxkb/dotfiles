@@ -12,6 +12,12 @@ $line_break\
 $python\
 $character"""
 
+[username]
+format = "[$user]($style)@"
+
+[hostname]
+format = "[$hostname]($style) "
+
 [directory]
 style = "blue"
 

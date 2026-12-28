@@ -13,6 +13,12 @@ $character"""
 
 add_newline = false
 
+[username]
+format = "[$user]($style)@"
+
+[hostname]
+format = "[$hostname]($style) "
+
 [directory]
 # format = '[$path]($style)[$read_only]($read_only_style)'
 # truncation_length = 1
