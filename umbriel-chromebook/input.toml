@@ -1,6 +1,15 @@
 # Chromebook built-in keyboard. The "chromebook" xkb model maps the top row to
 # browser/media/brightness keys and puts Home/End/PageUp/PageDown on AltGr +
 # arrows. Per-device so an external keyboard's F-keys are not remapped.
+#
+# Kanata (enabled on this host) grabs every physical keyboard and re-emits all
+# input through its uinput virtual keyboard named "kanata", so that is the
+# device Umbriel actually receives key events from; the AT keyboard rule only
+# applies when kanata is not running.
 [[input.device]]
 name = "AT Translated Set 2 keyboard"
+model = "chromebook"
+
+[[input.device]]
+name = "kanata"
 model = "chromebook"
