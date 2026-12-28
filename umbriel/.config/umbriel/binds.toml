@@ -7,9 +7,7 @@
 "Mod+N" = { action = "spawn noctalia msg panel-toggle control-center notifications || dms ipc call notifications open", repeat = false }
 "Mod+O" = { action = "spawn hyprlock", repeat = false }
 "Mod+P" = { action = "spawn hyprpicker", repeat = false }
-"Mod+R" = "window-cycle-primary-extent"
-"Mod+Shift+R" = "window-cycle-secondary-extent"
-"Mod+Ctrl+R" = "window-set-secondary-extent 1.0"
+"Mod+R" = { action = "spawn rex-rune", repeat = false }
 "Mod+S" = { action = "spawn noctalia msg settings-toggle || dms ipc call settings toggle", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
@@ -18,6 +16,9 @@
 # "Mod+W" = { action = "spawn skwd-wall-v2", repeat = false }
 "Mod+W" = { action = "spawn ~/scripts/tofiWall.sh", repeat = false }
 "Mod+X" = { action = "spawn noctalia msg panel-toggle session || dms ipc call powermenu toggle", repeat = false }
+"Mod+Z" = "window-cycle-primary-extent"
+"Mod+Shift+Z" = "window-cycle-secondary-extent"
+"Mod+Ctrl+Z" = "window-set-secondary-extent 1.0"
 "Mod+Return" = { action = "spawn ~/scripts/foot-smart-launch-umbriel.sh", repeat = false }
 "Mod+End" = { action = "spawn playerctl play-pause", repeat = false }
 "Mod+Home" = { action = "spawn playerctl next", repeat = false }
