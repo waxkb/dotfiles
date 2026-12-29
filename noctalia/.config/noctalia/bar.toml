@@ -43,4 +43,4 @@ capsule_opacity    = 1.0
 
 start  = ["workspaces"]
 center = ["clock"]
-end    = ["network"]
+end    = ["battery", "network"]
