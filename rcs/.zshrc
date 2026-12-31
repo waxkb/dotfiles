@@ -26,7 +26,9 @@ add-zsh-hook chpwd foot_cwd_update
 add-zsh-hook precmd foot_cwd_update
 foot_cwd_update
 
-eval "$(direnv hook zsh)"
+if command -v direnv >/dev/null 2>&1; then
+  eval "$(direnv hook zsh)"
+fi
 
 function y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
